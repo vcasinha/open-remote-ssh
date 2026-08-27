@@ -37,6 +37,7 @@ export class HostTreeDataProvider extends Disposable implements vscode.TreeDataP
         this._register(vscode.commands.registerCommand('openremotessh.explorer.add', () => addNewHost()));
         this._register(vscode.commands.registerCommand('openremotessh.explorer.configure', () => openSSHConfigFile()));
         this._register(vscode.commands.registerCommand('openremotessh.explorer.refresh', () => this.refresh()));
+        this._register(vscode.commands.registerCommand('openremotessh.explorer.filter', () => this.filter()));
         this._register(vscode.commands.registerCommand('openremotessh.explorer.emptyWindowInNewWindow', e => this.openRemoteSSHWindow(e, false)));
         this._register(vscode.commands.registerCommand('openremotessh.explorer.emptyWindowInCurrentWindow', e => this.openRemoteSSHWindow(e, true)));
         this._register(vscode.commands.registerCommand('openremotessh.explorer.reopenFolderInNewWindow', e => this.openRemoteSSHLocationWindow(e, false)));
@@ -82,6 +83,16 @@ export class HostTreeDataProvider extends Disposable implements vscode.TreeDataP
             return element.locations.map(location => new HostLocationItem(location, element.hostname));
         }
         return [];
+    }
+
+    private async filter() {
+        // The tree's built-in find widget is a text box docked in the view that
+        // narrows the list as you type. It only opens on a focused list, so grab
+        // focus first. Set `workbench.list.defaultFindMode` to `filter` (or use
+        // the widget's own toggle) to hide non-matching hosts instead of just
+        // highlighting them.
+        await vscode.commands.executeCommand('sshHosts.focus');
+        await vscode.commands.executeCommand('list.find');
     }
 
     private refresh() {

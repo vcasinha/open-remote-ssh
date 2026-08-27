@@ -255,6 +255,11 @@
 				"icon": "$(x)"
 			},
 			{
+				"command": "openremotessh.explorer.filter",
+				"title": "Filter Hosts",
+				"icon": "$(filter)"
+			},
+			{
 				"command": "openremotessh.explorer.refresh",
 				"title": "Refresh",
 				"icon": "$(refresh)"
@@ -337,6 +342,10 @@
 			],
 			"commandPalette": [
 				{
+					"command": "openremotessh.explorer.filter",
+					"when": "false"
+				},
+				{
 					"command": "openremotessh.explorer.refresh",
 					"when": "false"
 				},
@@ -377,6 +386,11 @@
 				},
 				{
 					"command": "openremotessh.explorer.configure",
+					"when": "view == sshHosts",
+					"group": "navigation"
+				},
+				{
+					"command": "openremotessh.explorer.filter",
 					"when": "view == sshHosts",
 					"group": "navigation"
 				},
